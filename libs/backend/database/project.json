@@ -1,0 +1,9 @@
+{
+  "name": "database",
+  "projectType": "library",
+  "sourceRoot": "libs/backend/database/src",
+  "tags": [
+    "scope:backend",
+    "type:data"
+  ]
+}

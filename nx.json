@@ -1,0 +1,36 @@
+{
+  "defaultBase": "main",
+  "analytics": false,
+  "targetDefaults": {
+    "build": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default"
+      ]
+    },
+    "typecheck": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default"
+      ]
+    }
+  },
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "workspaceConfig"
+    ],
+    "workspaceConfig": [
+      "{workspaceRoot}/tsconfig.base.json",
+      "{workspaceRoot}/pnpm-lock.yaml",
+      "{workspaceRoot}/package.json"
+    ]
+  },
+  "cli": {
+    "cache": {
+      "enabled": false
+    }
+  }
+}

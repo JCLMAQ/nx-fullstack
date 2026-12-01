@@ -1,0 +1,9 @@
+{
+  "name": "frontend-core",
+  "projectType": "library",
+  "sourceRoot": "libs/frontend/core/src",
+  "tags": [
+    "scope:frontend",
+    "type:support"
+  ]
+}

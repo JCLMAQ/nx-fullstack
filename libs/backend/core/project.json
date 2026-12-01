@@ -1,0 +1,9 @@
+{
+  "name": "backend-core",
+  "projectType": "library",
+  "sourceRoot": "libs/backend/core/src",
+  "tags": [
+    "scope:backend",
+    "type:support"
+  ]
+}

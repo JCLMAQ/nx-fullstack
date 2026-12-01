@@ -1,0 +1,9 @@
+{
+  "name": "frontend-users",
+  "projectType": "library",
+  "sourceRoot": "libs/frontend/features/users/src",
+  "tags": [
+    "scope:frontend",
+    "type:feature"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "backend",
+  "projectType": "application",
+  "sourceRoot": "apps/backend/src",
+  "tags": [
+    "scope:backend",
+    "type:app"
+  ],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit -p apps/backend/tsconfig.app.json"
+      }
+    },
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "dependsOn": [
+        "typecheck"
+      ],
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "main": "apps/backend/src/main.ts",
+        "tsConfig": "apps/backend/tsconfig.app.json",
+        "outputPath": "dist/apps/backend",
+        "platform": "node",
+        "format": [
+          "esm"
+        ],
+        "bundle": true,
+        "thirdParty": false,
+        "skipTypeCheck": true,
+        "target": "node24",
+        "outputFileName": "main.mjs",
+        "esbuildOptions": {
+          "sourcemap": true,
+          "packages": "external",
+          "outExtension": {
+            ".js": ".mjs"
+          }
+        }
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --enable-source-maps dist/apps/backend/main.mjs"
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "continuous": true
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run"
+      }
+    }
+  }
+}

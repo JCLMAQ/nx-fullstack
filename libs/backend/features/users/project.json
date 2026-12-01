@@ -1,0 +1,9 @@
+{
+  "name": "backend-users",
+  "projectType": "library",
+  "sourceRoot": "libs/backend/features/users/src",
+  "tags": [
+    "scope:backend",
+    "type:feature"
+  ]
+}

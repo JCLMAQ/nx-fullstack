@@ -1,0 +1,30 @@
+packages: []
+allowBuilds:
+  esbuild: true
+  '@parcel/watcher': true
+  lmdb: true
+  msgpackr-extract: true
+  nx: true
+  prisma: true
+  '@nestjs/core': true
+minimumReleaseAgeExclude:
+  - '@nestjs/common@12.5.1'
+  - '@nestjs/core@12.5.1'
+  - '@nestjs/platform-express@12.5.1'
+  - '@prisma/orm-family-sql@8.0.0-rc.24'
+  - '@prisma/orm-framework@8.0.0-rc.24'
+  - '@prisma/orm-postgres@8.0.0-rc.24'
+  - '@prisma/orm-target-postgres@8.0.0-rc.24'
+  - '@prisma/orm-toolchain@8.0.0-rc.24'
+  - '@typescript-eslint/eslint-plugin@8.73.0'
+  - '@typescript-eslint/parser@8.73.0'
+  - '@typescript-eslint/project-service@8.73.0'
+  - '@typescript-eslint/scope-manager@8.73.0'
+  - '@typescript-eslint/tsconfig-utils@8.73.0'
+  - '@typescript-eslint/type-utils@8.73.0'
+  - '@typescript-eslint/types@8.73.0'
+  - '@typescript-eslint/typescript-estree@8.73.0'
+  - '@typescript-eslint/utils@8.73.0'
+  - '@typescript-eslint/visitor-keys@8.73.0'
+  - prisma@8.0.0-rc.34
+  - typescript-eslint@8.73.0
