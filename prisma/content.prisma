@@ -9,7 +9,7 @@ namespace content {
     createdAt  DateTime           @onCreate(now())
     updatedAt  DateTime           @onUpdate(now()) 
     published  Boolean            @default(true)
-    deletedAt  DateTime?          @map("isDeletedDT")
+    deletedAt  DateTime?         
     isPublic   Boolean            @default(false)
     owner      User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
     ownerId    String
@@ -34,7 +34,7 @@ namespace content {
     updatedAt     DateTime  @onUpdate(now())
     published     Boolean?  @default(false)
     isPublic      Boolean?  @default(true)
-    deletedAt     DateTime? @map("isDeletedDT")
+    deletedAt     DateTime? 
     orderCategory Int
     name          String
     Posts         Post[]    @relation("PostsCategory")
@@ -47,7 +47,7 @@ namespace content {
     updatedAt    DateTime  @onUpdate(now())
     published    Boolean?  @default(false)
     isPublic     Boolean?  @default(true)
-    deletedAt    DateTime? @map("isDeletedDT")
+    deletedAt    DateTime? 
     orderComment Int
     content      String?
     post         Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
@@ -73,8 +73,8 @@ namespace content {
     user      User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
     post_id   String
     post      Post     @relation(fields: [post_id], references: [id], onDelete: Cascade)
-    createdAt DateTime @default(now())
-    updatedAt DateTime @default(now()) @updatedAt()
+    createdAt DateTime @onCreate(now())
+    updatedAt DateTime @onUpdate(now())
 
     @@id([user_id, post_id])
   }
@@ -86,7 +86,7 @@ namespace content {
     updatedAt DateTime  @onUpdate(now())
     published Boolean?  @default(false)
     isPublic  Boolean?  @default(true)
-    deletedAt DateTime? @map("isDeletedDT")
+    deletedAt DateTime? 
     caption   String
     user_id   String
     user      User      @relation(fields: [user_id], references: [id])
