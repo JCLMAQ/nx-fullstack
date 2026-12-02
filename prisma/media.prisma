@@ -1,7 +1,5 @@
 // use prisma-8
 
-namespace media {
-
   model File {
     id        String    @id @onCreate(uuid())
     numSeq    Int       @default(autoincrement())
@@ -32,7 +30,6 @@ namespace media {
     // File categorization and metadata
     category String? // Document category (pdf, document, spreadsheet, etc.)
     tags     String[]   @default([]) // Array of tags for categorization
-    Tags     TagValue[] @relation("FilesTags")
 
     description String? // File description
     version     String? @default("1.0") // File version
@@ -62,7 +59,6 @@ namespace media {
     orgId String?
 
     // Groups association (many-to-many)
-    groups Group[]
 
     // Post association (documents attached to posts)
     post   Post?   @relation("PostFiles", fields: [postId], references: [id], onDelete: SetNull)
@@ -161,4 +157,3 @@ namespace media {
     @@index([mimeType])
     @@index([deletedAt])
   }
-}

@@ -45,7 +45,7 @@ import type { User } from '@workspace/shared-contracts';
 export class UsersPage {
   private readonly api = inject(UsersApi);
   protected readonly users = httpResource<User[]>(() => this.api.url);
-  protected readonly editing = signal<number | null>(null);
+  protected readonly editing = signal<string | null>(null);
   protected readonly name = signal('');
   protected readonly email = signal('');
   protected readonly busy = signal(false);

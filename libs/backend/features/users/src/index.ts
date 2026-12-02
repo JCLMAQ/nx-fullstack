@@ -1,13 +1,13 @@
-import { BadRequestException, Body, ConflictException, Controller, Delete, DynamicModule, Get, HttpCode, Inject, Module, NotFoundException, Param, ParseIntPipe, Patch, Post, Type } from '@nestjs/common';
+import { BadRequestException, Body, ConflictException, Controller, Delete, DynamicModule, Get, HttpCode, Inject, Module, NotFoundException, Param, ParseUUIDPipe, Patch, Post, Type } from '@nestjs/common';
 import type { User, UserInput } from '@workspace/shared-contracts';
 import { parseUserInput } from './user-input';
 
 export abstract class UsersRepository {
   abstract list(): Promise<User[]>;
-  abstract find(id: number): Promise<User | null>;
+  abstract find(id: string): Promise<User | null>;
   abstract create(input: UserInput): Promise<User>;
-  abstract update(id: number, input: Partial<UserInput>): Promise<User | null>;
-  abstract delete(id: number): Promise<User | null>;
+  abstract update(id: string, input: Partial<UserInput>): Promise<User | null>;
+  abstract delete(id: string): Promise<User | null>;
 }
 
 export class DuplicateEmailError extends Error {}
@@ -43,7 +43,7 @@ class UsersController {
   @Get() list() { return this.users.list(); }
 
   @Get(':id')
-  async find(@Param('id', ParseIntPipe) id: number) {
+  async find(@Param('id', new ParseUUIDPipe({ version: '7' })) id: string) {
     return existing(await this.users.find(id));
   }
 
@@ -53,13 +53,13 @@ class UsersController {
   }
 
   @Patch(':id')
-  async update(@Param('id', ParseIntPipe) id: number, @Body() body: unknown) {
+  async update(@Param('id', new ParseUUIDPipe({ version: '7' })) id: string, @Body() body: unknown) {
     return existing(await handleWrite(this.users.update(id, validate(body, true))));
   }
 
   @Delete(':id')
   @HttpCode(204)
-  async delete(@Param('id', ParseIntPipe) id: number) {
+  async delete(@Param('id', new ParseUUIDPipe({ version: '7' })) id: string) {
     existing(await this.users.delete(id));
   }
 }

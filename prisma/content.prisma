@@ -1,6 +1,5 @@
 // use prisma-8
 
-namespace content {
   // Models and types
 
   model Post {
@@ -15,16 +14,13 @@ namespace content {
     ownerId    String
     org        Organization?      @relation(fields: [orgId], references: [id], onDelete: Cascade)
     orgId      String?
-    groups     Group[]
     orderPost  Int?
     title      String
     content    String?
-    Categories Category[]         @relation("PostsCategory")
     Comments   Comment[]
     LikedBys   UserPostLikeLink[]
     Images     Image[]            @relation("PostImages")
     Files      File[]             @relation("PostFiles")
-    Tags       TagValue[]         @relation("PostTags")
   }
 
   model Category {
@@ -37,7 +33,6 @@ namespace content {
     deletedAt     DateTime? 
     orderCategory Int
     name          String
-    Posts         Post[]    @relation("PostsCategory")
   }
 
   model Comment {
@@ -93,4 +88,3 @@ namespace content {
     Images    Image[]   @relation("StoryImages")
     Files     File[]    @relation("StoryFiles")
   }
-}

@@ -1,6 +1,6 @@
 # Nx Fullstack — Utilisateurs
 
-Monorepo TypeScript avec Angular 22, NestJS 12 et PostgreSQL 17. La page Utilisateurs permet de créer, consulter, modifier et supprimer des utilisateurs. Elle charge sa route à la demande et utilise les signaux Angular. L’API valide les entrées et renvoie notamment 400, 404 ou 409 selon le cas.
+Monorepo TypeScript avec Angular 22, NestJS 12 et PostgreSQL 18. La page Utilisateurs permet de créer, consulter, modifier et supprimer des utilisateurs. Elle charge sa route à la demande et utilise les signaux Angular. L’API valide les entrées et renvoie notamment 400, 404 ou 409 selon le cas.
 
 | Outil | Version épinglée |
 |---|---|
@@ -21,14 +21,14 @@ Prérequis : Node.js, pnpm 12.11.2 et Docker avec Compose.
 ```sh
 pnpm install --frozen-lockfile
 cp .env.example .env
-docker compose up -d --wait
+pnpm db:docker:up
 pnpm db:migrate
 pnpm dev
 ```
 
 Ouvrir <http://localhost:4200/users>. Le serveur Angular redirige `/api/*` vers NestJS sur le port 3000. Le backend est lié à l’interface locale par défaut. Après une modification du backend, relancer la tâche de développement pour le reconstruire.
 
-La base locale écoute sur `127.0.0.1:54329`. Si le port est occupé, définir `POSTGRES_PORT` dans `.env` et modifier `DATABASE_URL` en conséquence. En production, servir `dist/apps/frontend/browser` avec un repli vers `index.html` pour les routes Angular et rediriger `/api` vers NestJS via le même domaine. Utiliser une base et des secrets de production distincts. Le CRUD de démonstration n’implémente pas l’authentification.
+La base locale écoute sur `127.0.0.1:55432` par défaut. Si le port est occupé, définir `POSTGRES_PORT` dans `.env` et modifier le port de `DATABASE_URL` en conséquence. Les scripts qui utilisent `.env` passent par dotenvx pour charger aussi les variables chiffrées. En production, servir `dist/apps/frontend/browser` avec un repli vers `index.html` pour les routes Angular et rediriger `/api` vers NestJS via le même domaine. Utiliser une base et des secrets de production distincts. Le CRUD de démonstration n’implémente pas l’authentification.
 
 ## Vérifications
 
@@ -58,7 +58,7 @@ Le test d’intégration lance le bundle NestJS sur le port 33001 (`TEST_PORT` p
 
 ## Évolution de la base
 
-Modifier `prisma/schema.prisma`, puis exécuter :
+Modifier les fichiers du contrat dans `prisma/`, puis exécuter :
 
 ```sh
 pnpm db:emit

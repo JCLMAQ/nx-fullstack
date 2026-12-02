@@ -40,10 +40,10 @@ export class PrismaUsersRepository implements UsersRepository {
 
   private get users() { return this.prisma.client.orm.public.User; }
   async list() { return this.users.orderBy(u => u.id.asc()).all(); }
-  async find(id: number) { return this.users.where({ id }).first(); }
+  async find(id: string) { return this.users.where({ id }).first(); }
   async create(input: UserInput) { return write(this.users.create(input)); }
-  async update(id: number, input: Partial<UserInput>) { return write(this.users.where({ id }).update(input)); }
-  async delete(id: number) { return this.users.where({ id }).delete(); }
+  async update(id: string, input: Partial<UserInput>) { return write(this.users.where({ id }).update(input)); }
+  async delete(id: string) { return this.users.where({ id }).delete(); }
 }
 
 @Module({ providers: [PrismaService, { provide: UsersRepository, useClass: PrismaUsersRepository }], exports: [UsersRepository] })

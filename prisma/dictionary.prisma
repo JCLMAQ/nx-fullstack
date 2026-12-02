@@ -9,7 +9,6 @@ enum DictioEntryType {
     TAG
   }
 
-namespace dictionary {
   // Models and types
 
   model Language {
@@ -65,11 +64,6 @@ namespace dictionary {
     SubTags         TagValue[]     @relation("MainSubTag")
     tagTranslates   TagTranslate[]
 
-    Todos  Todo[]  @relation("TodoTags")
-    Tasks  Task[]  @relation("TaskTags")
-    Groups Group[] @relation("GroupTags")
-    Posts  Post[]  @relation("PostTags")
-    Files  File[]  @relation("FilesTags")
   }
 
   model TagCategories {
@@ -96,4 +90,3 @@ namespace dictionary {
     tagValue    TagValue @relation(fields: [tagId], references: [id])
     description String?
   }
-}

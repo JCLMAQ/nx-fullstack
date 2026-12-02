@@ -8,13 +8,13 @@ export class UsersApi {
   private readonly http = inject(HttpClient);
   readonly url = '/api/users';
 
-  save(id: number | null, body: UserInput) {
+  save(id: string | null, body: UserInput) {
     return firstValueFrom(id === null
       ? this.http.post<User>(this.url, body)
       : this.http.patch<User>(`${this.url}/${id}`, body));
   }
 
-  delete(id: number) {
+  delete(id: string) {
     return firstValueFrom(this.http.delete<void>(`${this.url}/${id}`));
   }
 }

@@ -40,7 +40,7 @@ try {
 
   const created = await request('/users', 201, 'POST', { name: ' Alice ', email: email.toUpperCase() });
   id = created.id;
-  assert.ok(Number.isInteger(id));
+  assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
   assert.deepEqual(created, { id, name: 'Alice', email });
   assert.deepEqual(await request(`/users/${id}`, 200), created);
   assert.ok((await request('/users', 200)).some(user => user.id === id));

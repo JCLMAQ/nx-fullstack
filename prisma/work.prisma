@@ -14,8 +14,6 @@ enum TaskState {
     DONE
   }
 
-namespace work {
-  
   model Todo {
     id         String         @id() @onCreate(uuid(7))
     numSeq     Int            @default(autoincrement())
@@ -28,7 +26,6 @@ namespace work {
     ownerId    String
     org        Organization?  @relation(fields: [orgId], references: [id], onDelete: Cascade)
     orgId      String?
-    groups     Group[]
     orderTodo  Int
     title      String
     content    String?
@@ -38,7 +35,6 @@ namespace work {
     SubTodos   Todo[]         @relation("MainSubTodo")
     Users      UserTodoLink[]
     Tasks      Task[]
-    Tags       TagValue[]     @relation("TodoTags")
   }
 
   model UserTodoLink {
@@ -67,7 +63,6 @@ namespace work {
     ownerId    String
     org        Organization?  @relation(fields: [orgId], references: [id], onDelete: Cascade)
     orgId      String?
-    groups     Group[]
     orderTask  Int
     title      String
     content    String?
@@ -78,7 +73,6 @@ namespace work {
     Users      UserTaskLink[]
     todo       Todo?          @relation(fields: [todoId], references: [id], onUpdate: Cascade, onDelete: Cascade)
     todoId     String?
-    Tags       TagValue[]     @relation("TaskTags")
   }
 
   model UserTaskLink {
@@ -94,4 +88,3 @@ namespace work {
 
     @@id([userId, taskId])
   }
-}

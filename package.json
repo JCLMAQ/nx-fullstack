@@ -20,6 +20,7 @@
     "rxjs": "7.8.2",
     "reflect-metadata": "0.2.2",
     "dotenv": "18.0.10",
+    "pg": "8.23.1",
     "tslib": "2.8.1"
   },
   "devDependencies": {
@@ -28,6 +29,8 @@
     "@nx/eslint-plugin": "24.0.6",
     "@angular/build": "22.2.7",
     "@angular/compiler-cli": "22.2.6",
+    "@dotenvx/dotenvx": "2.38.2",
+    "@types/pg": "^8.23.1",
     "esbuild": "0.28.2",
     "prisma": "8.0.0-rc.36",
     "vitest": "5.1.0",
@@ -39,21 +42,23 @@
   },
   "scripts": {
     "build": "nx run-many -t build",
-    "dev": "nx run-many -t serve --projects=backend,frontend --parallel=2",
-    "start:api": "node --enable-source-maps dist/apps/backend/main.mjs",
+    "dev": "dotenvx run -- nx run-many -t serve --projects=backend,frontend --parallel=2",
+    "start:api": "dotenvx run -- node --enable-source-maps dist/apps/backend/main.mjs",
     "lint": "nx run nx-fullstack:lint",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx test backend",
-    "test:integration": "node scripts/integration.mjs",
-    "db:emit": "prisma contract emit",
-    "db:init": "prisma db init",
-    "db:verify": "prisma db verify",
-    "db:migrate": "prisma db migrate --advance-ref db",
+    "test:integration": "dotenvx run -- node scripts/integration.mjs",
+    "db:emit": "dotenvx run -- prisma contract emit",
+    "db:init": "dotenvx run -- prisma db init",
+    "db:verify": "dotenvx run -- prisma db verify",
+    "db:migrate": "dotenvx run -- prisma db migrate --advance-ref db",
     "pnpm-install": "pnpm install --no-frozen-lockfile",
     "pnpm-auto-update": "pnpm update",
     "pnpm-approve-builds-scripts": "pnpm approve-builds",
     "nxupdate": "nx migrate latest",
-    "nxmigrate": "nx migrate --run-migrations"
+    "nxmigrate": "nx migrate --run-migrations",
+    "db:docker:up": "dotenvx run -- docker compose -f './docker/docker-compose.yml' up -d --build",
+    "db:docker:down": "dotenvx run -- docker compose -f './docker/docker-compose.yml' down"
   },
   "nx": {
     "targets": {

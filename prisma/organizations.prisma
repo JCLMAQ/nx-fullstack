@@ -1,7 +1,5 @@
 // use prisma-8
 
-namespace organizations {
-
   model Organization {
     id           String         @id() @onCreate(uuid(7))
     numSeq       Int            @default(autoincrement())
@@ -12,7 +10,7 @@ namespace organizations {
     deletedAt    DateTime?      @map("isDeletedDT")
     name         String         @unique()
     description  String?
-    address      Json?          @db.Json()
+    address      PlainJson?
     emailITAdmin String
     webSite      String?
     OrgEmails    OrgEmail[]     @relation("OrgEmails")
@@ -20,12 +18,8 @@ namespace organizations {
     mainOrg      Organization?  @relation("OrgSelfRelation", fields: [mainOrgId], references: [id], onDelete: NoAction, onUpdate: NoAction)
     mainOrgId    String?
     OrgEntity    Organization[] @relation("OrgSelfRelation")
-    Members      User[]
-    Posts        Post[]
     Groups       Group[]
     Files        File[]         @relation("OrganizationFiles")
-    Tasks        Task[]
-    Todos        Todo[]
     Images       Image[]        @relation("OrgImages")
   }
 
@@ -38,7 +32,7 @@ namespace organizations {
     deletedAt      DateTime?       @map("isDeletedDT")
     email          String
     description    String?
-    org            Organization?   @relation("OrgEmails", fields: [orgId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+    org            Organization    @relation("OrgEmails", fields: [orgId], references: [id], onDelete: NoAction, onUpdate: NoAction)
     orgId          String
     OrgEmailUseTos OrgEmailUseTo[]
   }
@@ -52,7 +46,7 @@ namespace organizations {
     deletedAt  DateTime?     @map("isDeletedDT")
     domainName String
     extension  String
-    org        Organization? @relation("OrgDomains", fields: [orgId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+    org        Organization @relation("OrgDomains", fields: [orgId], references: [id], onDelete: NoAction, onUpdate: NoAction)
     orgId      String
   }
 
@@ -69,14 +63,8 @@ namespace organizations {
     owner       User         @relation("GroupOwner", fields: [ownerId], references: [id])
     ownerId     String
     isActiv     DateTime?
-    Members     User[]
-    Tasks       Task[]
-    Todos       Todo[]
-    Posts       Post[]
-    Files       File[]
     org         Organization @relation(fields: [orgId], references: [id])
     orgId       String
-    Tags        TagValue[]   @relation("GroupTags")
   }
 
   model ConfigParam {
@@ -131,4 +119,3 @@ namespace organizations {
     newData      Json
     oldData      Json
   }
-}
